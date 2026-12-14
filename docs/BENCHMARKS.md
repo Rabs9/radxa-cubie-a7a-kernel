@@ -10,8 +10,8 @@ quietly deleted — knowing a figure changed is often more useful than the figur
 
 | Cluster | Cores | Stock | This project | Rail |
 |---|---|---|---|---|
-| Cortex-A76 | 2 | 2002 MHz | **3000 MHz** (+50%) | 1540 mV (PMIC max) |
-| Cortex-A55 | 6 | 1794 MHz | **2800 MHz** (+56%) | 1540 mV (PMIC max) |
+| Cortex-A76 | 2 | 2002 MHz | ~~3000 MHz (+50%)~~ **2236 MHz** (+12%) | 1540 mV (PMIC max) |
+| Cortex-A55 | 6 | 1794 MHz | ~~2800 MHz (+56%)~~ **2184 MHz** (+22%) | 1540 mV (PMIC max) |
 | DSU / L3 | — | not exposed | **1352 MHz** | 1000 mV |
 
 ### Sustained load — no throttling, but plan for cooling
@@ -20,9 +20,9 @@ quietly deleted — knowing a figure changed is often more useful than the figur
 
 | elapsed | A76 | A55 | temp | cooling |
 |---|---|---|---|---|
-| 5 s | 3000 MHz | 2800 MHz | 62 °C | fan state 4 |
-| 30 s | 3000 MHz | 2800 MHz | 69 °C | fan state 4 |
-| 60 s | 3000 MHz | 2800 MHz | **76 °C, still rising** | fan state 4 |
+| 5 s | ~~3000~~ 2236 MHz | ~~2800~~ 2184 MHz | 62 °C | fan state 4 |
+| 30 s | ~~3000~~ 2236 MHz | ~~2800~~ 2184 MHz | 69 °C | fan state 4 |
+| 60 s | ~~3000~~ 2236 MHz | ~~2800~~ 2184 MHz | **76 °C, still rising** | fan state 4 |
 
 **No frequency throttling occurred** — both clusters held full clocks for the
 whole run. But 76 °C at 60 s against an **80 °C passive trip** is a narrow

@@ -68,5 +68,5 @@ sudo nano /etc/fstab          # point both entries at the real UUIDs
 ## Verified result
 
 With both fixes applied, the reference card boots **power → login in ~75 s,
-fully hands-free**, with the display, 3.0 GHz A76 / 2.8 GHz A55 overclocks,
+fully hands-free**, with the display, 2236 MHz A76 / 2184 MHz A55 overclocks,
 and 1200 MHz GPU clock all confirmed live (see benchmarks).

@@ -86,7 +86,7 @@ They are published under `-overclocked` names so it is obvious which is which in
 | file | contents |
 |---|---|
 | `sun60iw2p1-gpu-overclocked.dtsi` | GPU, DSU/L3 and memory operating points, and the `dcdc4` rail floors |
-| `sun60iw2p1-cpu-vf-overclocked.dtsi` | the CPU voltage/frequency table, extended to 3000 MHz |
+| `sun60iw2p1-cpu-vf-overclocked.dtsi` | the CPU voltage/frequency table, extended to 3000 MHz (the clock driver holds the cores at 2236 / 2184 MHz: [HARDWARE.md](HARDWARE.md)) |
 | `board-overclocked.dts` | the board tree — regulators, and the corrected RGMII `tx-delay` |
 
 **Checking it worked.** Compile the board tree and read the result back:

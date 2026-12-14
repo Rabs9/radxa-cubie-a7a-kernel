@@ -25,7 +25,7 @@ and is the wrong one here.
 ## Measured throughput
 
 Qwen3 4B Instruct Q4_0, the shipped default, on the maximum-overclock image
-(A76 3000 MHz, A55 2800 MHz, DSU/L3 1352 MHz, RAM 2136 MHz) with the
+(A76 2236 MHz, A55 2184 MHz, DSU/L3 1352 MHz, RAM 2136 MHz) with the
 performance governor pinned — the configuration `a7a-llm serve` sets up:
 
 | phase | threads | tok/s |
@@ -58,7 +58,7 @@ accepts `-t` for generation and `-tb` for batch/prompt, so `a7a-llm` sets
 
 This is not a thermal artefact: across the sweep the board warmed from 32C to
 64C, and prompt throughput *rose* over exactly that ramp while generation fell.
-A 60s all-core load at 3000/2800 MHz holds full clocks to 76C with no
+A 60s all-core load at 2236/2184 MHz holds full clocks to 76C with no
 frequency throttling.
 
 ## Recommended models
@@ -102,7 +102,7 @@ llama.cpp supports both at once — `-t` for generation, `-tb` for batch — and
 `a7a-llm` sets them for you.
 
 The CPU governor also matters, a lot. The default `schedutil` leaves the A76 pair
-idling near 1612 MHz instead of 3000. `a7a-llm` pins it to `performance` while
+idling near 1612 MHz instead of 2236. `a7a-llm` pins it to `performance` while
 the server runs and restores it on exit.
 
 ## Overriding the defaults

@@ -139,8 +139,8 @@ the kernel itself. Link rates went from 144 Mbit/s to 288–360.
 - **Every interrupt landed on one small core.** Network, USB and storage all
   queued on a single A55 while both big cores did nothing — and since the Wi-Fi
   is USB-attached, Wi-Fi was queued behind the SD card.
-- **The A76 ceiling was the clock driver**, not the silicon and not heat. Once
-  that was addressed the cores hold 3.0 GHz.
+- **The A76 ceiling was the clock driver**, not the silicon and not heat. It holds
+  the cores at 2236 MHz (A76) and 2184 MHz (A55); this page said 3.0 GHz until 2026-12.
 - **The DSU — the interconnect and shared L3 — has its own clock** that nothing
   documents and nothing exposes. Raising it from 780 to 1352 MHz is worth about a
   third of memory bandwidth, but only once the DRAM is overclocked too. At stock
@@ -156,7 +156,7 @@ the kernel itself. Link rates went from 144 Mbit/s to 288–360.
 - **Debian 13, kernel 6.6.98** — two image variants, a conservative one and a
   maximum overclock. Single file, flash and go, grows to fill your card on first
   boot.
-- **Real overclocking** — A76 at 3.0 GHz, A55 at 2.8, DSU at 1352 MHz, RAM at
+- **Real overclocking** — A76 at 2236 MHz, A55 at 2184, DSU at 1352 MHz, RAM at
   2136. Validated, not guessed.
 - **A clock control panel** — GUI and command line for every tunable rail: CPU,
   GPU, DSU, memory, NPU, Wi-Fi band. It refuses values the hardware never

@@ -25,7 +25,7 @@ it was measured — the date it was measured is stated.
 
 | image | who it's for | download |
 |---|---|---|
-| **`a7a-standard`** | Start here. A76 3.0 GHz, A55 2.8 GHz, RAM 2040 MHz | [`.img.xz` · 1.9 GB](https://github.com/Rabs9/radxa-cubie-a7a-kernel/releases/download/images-20260825/a7a-standard-20260825.img.xz) |
+| **`a7a-standard`** | Start here. A76 2236 MHz, A55 2184 MHz, RAM 2040 MHz | [`.img.xz` · 1.9 GB](https://github.com/Rabs9/radxa-cubie-a7a-kernel/releases/download/images-20260825/a7a-standard-20260825.img.xz) |
 | **`a7a-maximum`** | More speed, less margin. Adds RAM 2136 MHz and DSU/L3 1352 MHz | [`.img.xz` · 1.9 GB](https://github.com/Rabs9/radxa-cubie-a7a-kernel/releases/download/images-20260825/a7a-maximum-20260825.img.xz) |
 
 Checksums and signatures are in the same release — `SHA256SUMS`, `SHA256SUMS.asc`
@@ -84,7 +84,7 @@ or `dd`, and both grow to fill your card on first boot.
 
 | | | |
 |---|---|---|
-| **`a7a-standard`** | Start here | A76 3.0 GHz · A55 2.8 GHz · RAM 2040 MHz |
+| **`a7a-standard`** | Start here | A76 2236 MHz · A55 2184 MHz · RAM 2040 MHz |
 | **`a7a-maximum`** | More speed, less margin | adds RAM 2136 MHz, DSU/L3 1352 MHz, and the `a7a-clock` control panel |
 
 Both run the same kernel and the same fixes. `maximum` pushes memory and the
@@ -114,8 +114,8 @@ Prefer to keep your existing install? The same system is available as packages
 |---|---|---|
 | Kernel | 6.6.98+ | **6.6.98+**, custom-built |
 | OS | Debian 13 | **Debian 13 Trixie** |
-| Cortex-A76 | 2002 MHz | **3000 MHz** (+50%) |
-| Cortex-A55 | 1794 MHz | **2800 MHz** (+56%) |
+| Cortex-A76 | 2002 MHz | **2236 MHz** (+12%) |
+| Cortex-A55 | 1794 MHz | **2184 MHz** (+22%) |
 | DSU / L3 | not exposed | **1352 MHz**, tunable |
 | RAM | 1800 MHz | **2040 MHz** (standard) / **2136 MHz** (maximum) |
 | GPU | GLES 3.2 | **GLES 3.2 validated — glmark2-es2 889, colour-correct** |
@@ -123,6 +123,20 @@ Prefer to keep your existing install? The same system is available as packages
 | Gigabit ethernet | **broken** (see below) | **fixed** — RGMII tx-delay corrected |
 | Local LLM | — | **`a7a-llm`** — llama.cpp, 28 tok/s prompt, 4.7 tok/s generation |
 | Clock control | — | **`a7a-clock`** — GUI + CLI for every tunable rail |
+
+**Correction (2026-12):** this table said A76 3000 MHz (+50%) and A55 2800 MHz (+56%). Those are the top entries of
+the CPU frequency tables. The vendor kernel's CPU clock driver holds the cores at 2236 and 2184 MHz, at the voltages
+set for those top entries (up to 1540 mV). The [Fedora 44 image](https://github.com/Rabs9/radxa-a7a-fedora44) has the fix and runs real clocks:
+
+| Fedora 44 image | Cortex-A76 | Cortex-A55 |
+|---|---|---|
+| `oc`, Balanced (the default) | up to 2392 MHz | up to 2080 MHz |
+| `oc`, Performance | up to 2496 MHz | up to 2080 MHz |
+| `oc`, the panel's oc preset | 2600 MHz | 2184 MHz |
+| `standard` | 2002 MHz (stock) | 1794 MHz (stock) |
+
+2600 / 2184 did not hold under every load on the author's board (2600 crashed programs while the local language
+model ran), so no default profile goes there. A fix for these Debian images is coming.
 
 ---
 

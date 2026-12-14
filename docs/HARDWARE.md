@@ -37,8 +37,8 @@ a7a-clock wifi 5          # lock to 5 GHz
 
 | rail | stock | standard image | maximum image |
 |---|---|---|---|
-| Cortex-A76 | 2002 MHz | 3000 MHz | 3000 MHz |
-| Cortex-A55 | 1794 MHz | 2800 MHz | 2800 MHz |
+| Cortex-A76 | 2002 MHz | 2236 MHz | 2236 MHz |
+| Cortex-A55 | 1794 MHz | 2184 MHz | 2184 MHz |
 | DSU / L3 | not exposed | 1352 MHz | 1352 MHz |
 | GPU | 1008 MHz | 1008 MHz | 1008 MHz |
 | RAM | 1800 MHz | 2040 MHz | **2136 MHz** |
@@ -57,11 +57,13 @@ the device tree, took DRAM from 1800 to 2040 and then 2136 MHz.
 2400 MHz **refused training** across three configurations. That is a hard stop
 on this 12 GB silicon, not a tuning problem.
 
-### 3.0 GHz is a clock-driver limit, not a silicon one
+### The CPU clock driver holds the cores at 2236 / 2184 MHz
 
-The A76 ceiling was not thermal or electrical — it was the `sunxi-ng` clock
-driver's dividers. Once that was addressed the cores hold 3000 MHz through
-sustained all-core load without throttling (see [BENCHMARKS.md](BENCHMARKS.md)).
+The frequency tables go to 3000 MHz (A76) and 2800 MHz (A55), and cpufreq reports
+those, but the vendor CPU clock driver does not set the PLLs above its limit: the
+cores run at 2236 and 2184 MHz (`cpuinfo_cur_freq` shows it). Until 2026-12 this
+page said the limit had been addressed and the cores held 3000 MHz; it had not.
+The fix is a kernel patch; the [Fedora 44 image](https://github.com/Rabs9/radxa-a7a-fedora44) has it.
 
 ### DSU / L3 — the multiplier nobody mentions
 
