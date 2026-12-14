@@ -4,9 +4,10 @@
 
 **Rabs9** — [github.com/Rabs9](https://github.com/Rabs9)
 
-All original work in this repository — the device trees, kernel patches,
-packaging, tooling and documentation — is by Rabs9 unless a file's own header
-says otherwise.
+The kernel patches, the changes to the vendor's device trees, the packaging,
+tooling and documentation in this repository are by Rabs9 unless a file's own
+header says otherwise. The kernel, the drivers and the device trees those
+changes are made to are not: see [Upstream](#upstream).
 
 ## Identity across the history
 
@@ -84,11 +85,21 @@ and improvements are welcome as pull requests there.
 This project builds on work that is not its own, and those copyrights stay
 intact:
 
-- **Allwinner** — the BSP, drivers and original device trees (GPL).
-- **Imagination Technologies** — the PowerVR DDK userspace, which is a
-  proprietary binary redistributed as shipped.
-- **Radxa** — the board, the original BSP branches, and the hardware
-  documentation.
+- **Allwinner** — the 6.6 BSP kernel, its drivers and the original device trees
+  and operating point tables (GPL), as Radxa publishes them:
+  [radxa/kernel](https://github.com/radxa/kernel) (`allwinner-aiot-linux-6.6`),
+  [radxa/allwinner-bsp](https://github.com/radxa/allwinner-bsp),
+  [radxa/allwinner-device](https://github.com/radxa/allwinner-device) and
+  [radxa/allwinner-target](https://github.com/radxa/allwinner-target).
+- **Radxa** — the board, the BSP branches above, the board device tree that
+  `configs/board-overclocked.dts` is based on, the hardware documentation, and
+  the Debian 13 image for this board (built with Radxa's rsdk) and its board
+  packages, which the released images start from.
+- **Imagination Technologies** — the PowerVR GPU kernel driver (dual MIT/GPL)
+  and the PowerVR DDK userspace, a proprietary binary redistributed as shipped.
+- **AICSemi** (with RivieraWaves code) — the AIC8800 WiFi and Bluetooth driver
+  (GPL) and its firmware, as shipped in the BSP.
+- **The Debian project** — the operating system the images are made of.
 - **The Linux kernel community** — everything the kernel patches derive from.
 
 Where an upstream file has been modified, the modification note is added

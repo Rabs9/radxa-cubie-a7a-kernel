@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: (GPL-2.0+ or MIT)
-// Copyright (C) 2026 Rabs9
+// Based on Radxa's board device tree for the Cubie A7A (Allwinner, Radxa):
+// github.com/radxa/allwinner-device, branch device-a733-v1.4.8,
+// configs/cubie_a7a/linux-6.6/board.dts. Most of this file is that one.
+// The changes listed below: Copyright (C) 2026 Rabs9
 //
 // https://github.com/Rabs9/radxa-cubie-a7a
 //

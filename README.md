@@ -1,8 +1,11 @@
 # Radxa Cubie A7A — Debian 13 images, packaged kernel, and hardware tuning
 
-Debian 13 (Trixie) on the Radxa Cubie A7A (Allwinner A733), with a custom Linux
-6.6.98 kernel, validated CPU/RAM/GPU overclocking, and the hardware fixes that
-took this board from "boots if you're lucky" to a daily-usable desktop.
+Debian 13 (Trixie) on the Radxa Cubie A7A (Allwinner A733), starting from
+Radxa's own Debian 13 image, with a custom build of Allwinner's Linux 6.6.98 BSP
+kernel (as Radxa publishes it), validated CPU/RAM/GPU overclocking, and the
+hardware fixes that took this board from "boots if you're lucky" to a
+daily-usable desktop. What this is built on, and whose it is:
+[AUTHORS.md](AUTHORS.md#upstream).
 
 Everything here is built and verified on real hardware. Where a number appears,
 it was measured — the date it was measured is stated.
@@ -250,14 +253,18 @@ be published here and at the same fingerprint.
 
 ## License
 
-Original work here — kernel patches, device trees, scripts, packaging, docs —
-is **GPL-2.0**, see [LICENSE](LICENSE). Copyright © 2026 Rabs9.
+Original work here — kernel patches, the changes to the vendor's device trees,
+scripts, packaging, docs — is **GPL-2.0**, see [LICENSE](LICENSE). Copyright ©
+2026 Rabs9. What it is built on, and whose that is, is listed under
+[Upstream in AUTHORS.md](AUTHORS.md#upstream).
 
 Provenance, the identity chain across earlier commits, and the archive
 reference are in [AUTHORS.md](AUTHORS.md).
 
 - Kernel patches: GPL-2.0 (required, derived from Linux).
-- BSP drivers: as shipped by Allwinner (GPL) and Imagination (proprietary DDK blob).
+- BSP drivers: as shipped by Allwinner (GPL), Imagination (the GPU kernel driver,
+  dual MIT/GPL; the proprietary DDK userspace blob) and AICSemi (the AIC8800 WiFi
+  driver, GPL, and its firmware).
 - Released images bundle Debian packages under their own upstream licenses.
 
 Use, modify and redistribute under GPL-2.0 — **please keep attribution to this

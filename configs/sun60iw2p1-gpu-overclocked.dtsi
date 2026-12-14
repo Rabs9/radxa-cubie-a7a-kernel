@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: (GPL-2.0+ or MIT)
-// Copyright (C) 2026 Rabs9
+// Based on Allwinner's tables: github.com/radxa/allwinner-bsp, branch
+// cubie-aiot-v1.4.8, configs/linux-6.6/sun60iw2p1.dtsi.
+// The modification: Copyright (C) 2026 Rabs9
 //
 // https://github.com/Rabs9/radxa-cubie-a7a
 //
